@@ -7,12 +7,14 @@ st.set_page_config(page_title="AutoTech AI Agent", page_icon="🔧")
 st.title("🔧 AutoTech AI Agent")
 st.caption("ඔටොමොබයිල් දෝෂ හඳුනාගැනීමේ සහායකයා (Workshop Assistant)")
 
-api_key = st.sidebar.text_input("Google Gemini API Key ඇතුළත් කරන්න", type="password")
+api_key = st.secrets.get("GEMINI_API_KEY")
 
 if not api_key:
-    st.info("ආරම්භ කිරීමට වම් පස ඇති sidebar එකේ ඔබගේ Google Gemini API Key එක ඇතුළත් කරන්න.")
-    st.stop()
+    api_key = st.sidebar.text_input("Google Gemini API Key ඇතුළත් කරන්න", type="password")
 
+if not api_key:
+    st.info("කරුණාකර sidebar හි Google Gemini API Key ඇතුළත් කරන්න.")
+    st.stop()
 client = genai.Client(api_key=api_key)
 
 system_instruction = """
